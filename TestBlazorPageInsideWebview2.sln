@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36705.20 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlazorApp1", "BlazorApp1\BlazorApp1.csproj", "{49BA0810-CF63-BACD-9969-F34D5336499D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebView2WindowsFormsBrowser", "WebView2WindowsFormsBrowser\WebView2WindowsFormsBrowser.csproj", "{0518CB80-A3C4-46B7-0E9A-588B513A8021}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{49BA0810-CF63-BACD-9969-F34D5336499D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{49BA0810-CF63-BACD-9969-F34D5336499D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{49BA0810-CF63-BACD-9969-F34D5336499D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{49BA0810-CF63-BACD-9969-F34D5336499D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0518CB80-A3C4-46B7-0E9A-588B513A8021}.Debug|Any CPU.ActiveCfg = Debug Stable APIs|Any CPU
+		{0518CB80-A3C4-46B7-0E9A-588B513A8021}.Debug|Any CPU.Build.0 = Debug Stable APIs|Any CPU
+		{0518CB80-A3C4-46B7-0E9A-588B513A8021}.Release|Any CPU.ActiveCfg = Release Stable APIs|Any CPU
+		{0518CB80-A3C4-46B7-0E9A-588B513A8021}.Release|Any CPU.Build.0 = Release Stable APIs|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {ECEF574A-977B-47E8-BAA0-ECC50BBD6BDC}
+	EndGlobalSection
+EndGlobal
