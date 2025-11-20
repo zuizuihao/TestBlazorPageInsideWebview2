@@ -2,18 +2,18 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Drawing;
-using System.Threading;
-using System.Text;
-using System.IO;
-using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
-using System.Linq;
+using System;
+using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics;
+using System.Drawing;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Threading;
+using System.Windows.Forms;
 
 namespace WebView2WindowsFormsBrowser
 {
@@ -1486,6 +1486,34 @@ namespace WebView2WindowsFormsBrowser
 			string newUri = $"{uri}?sdkBuild={sdkBuildVersion}&runtimeVersion={runtimeVersion}" +
 				$"&appPath={appPath}&runtimePath={runtimePath}";
 			return newUri;
+		}
+
+		protected override void OnFormClosing(FormClosingEventArgs e)
+		{
+			if (this.webView2Control?.CoreWebView2 != null)
+			{
+				try
+				{
+					// Fire-and-forget script execution - don't wait for it
+					string unloadScript = @"
+						(function() {
+							window.dispatchEvent(new Event('unload'));
+						})();
+					";
+					
+					// Execute script without awaiting - fire and forget
+					_ = this.webView2Control.CoreWebView2.ExecuteScriptAsync(unloadScript);
+					
+					// Give it a brief moment to execute using synchronous sleep
+					System.Threading.Thread.Sleep(300);
+				}
+				catch (Exception ex)
+				{
+					System.Diagnostics.Debug.WriteLine($"Cleanup failed: {ex.Message}");
+				}
+			}
+
+			base.OnFormClosing(e);
 		}
 	}
 }
