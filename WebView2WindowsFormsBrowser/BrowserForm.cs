@@ -1497,6 +1497,7 @@ namespace WebView2WindowsFormsBrowser
 					// Fire-and-forget script execution - don't wait for it
 					string unloadScript = @"
 						(function() {
+							window.dispatchEvent(new Event('pagehide'));
 							window.dispatchEvent(new Event('unload'));
 						})();
 					";
